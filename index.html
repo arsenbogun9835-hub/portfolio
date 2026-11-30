@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Арсеній Богун — веб-розробник</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:title" content="Арсеній Богун — веб-розробник">
+<meta property="og:description" content="Лендінги, портфоліо та корпоративні сайти по всій Україні.">
+<meta name="description" content="Арсеній Богун — веб-розробник. Лендінги, портфоліо та корпоративні сайти по всій Україні.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: young, confident, precise — a Swiss poster that turns into a presentation
+   IDEA: a building site — the page is the road, the website gets built as you scroll
+   PICTURE: background scene: the «Г» of БОГУН is a real crane, a cart drives, a tower crane assembles a site
+   COLOUR and TYPE: pure white, pure black, greys only; Inter Tight 800 / 400
+   LAYOUT: top — the scene; bottom — slides that move sideways with scroll; text itself never animates */
+:root{color-scheme:light;--bg:#fff;--ink:#0a0a0a;--mute:#5c5c5c;--line:#dcdcdc;--soft:#f3f3f3;--nav:60px}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1.02;text-wrap:balance}
+p{margin:0}
+.mute{color:var(--mute)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:30;height:var(--nav);background:#fff;border-bottom:1px solid var(--ink)}
+nav .in{height:100%;display:flex;align-items:center;gap:20px;padding:0 max(3vw,16px)}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.04em;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:4px}
+.links a{text-decoration:none;font-size:14px;font-weight:500;padding:8px 12px;border-radius:99px}
+.links a[aria-current=true]{background:var(--ink);color:#fff}
+.links a:hover{background:var(--soft)}
+.links a[aria-current=true]:hover{background:var(--ink)}
+.lang{display:flex;border:1px solid var(--ink);border-radius:99px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--ink);padding:8px 14px;min-height:40px;font-size:13px;font-weight:700}
+.lang button[aria-pressed=true]{background:var(--ink);color:#fff}
+
+/* stage */
+#story{position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;padding-top:var(--nav);display:flex;flex-direction:column}
+.scene{position:relative;flex:0 0 40%;border-bottom:1px solid var(--ink);background:#fff}
+.scene canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.view{flex:1;overflow:hidden}
+.track{display:flex;height:100%;will-change:transform}
+.slide{flex:0 0 100vw;width:100vw;height:100%;border-right:1px solid var(--line);display:flex;align-items:center;padding:clamp(18px,3vh,36px) max(5vw,16px)}
+.sin{width:100%;max-width:1240px;margin:0 auto}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--ink);width:0}
+.count{position:absolute;right:max(3vw,16px);top:calc(var(--nav) + 12px);z-index:6;font-size:13px;font-weight:700;background:#fff;padding:4px 10px;border:1px solid var(--ink);border-radius:99px}
+.keys{position:absolute;right:calc(max(3vw,16px) + 70px);top:calc(var(--nav) + 4px);z-index:6;display:flex;gap:8px}
+.keys button{width:44px;height:44px;border-radius:50%;border:1px solid var(--ink);background:#fff;color:var(--ink);display:grid;place-items:center}
+.keys button:hover{background:var(--ink);color:#fff}
+.keys svg{width:18px;height:18px}
+
+/* common */
+.kick{font-size:14px;font-weight:700;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.kick::before{content:"";width:8px;height:8px;background:var(--ink);border-radius:50%}
+h2{font-size:clamp(28px,min(4vw,5.4vh),52px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:99px;font-weight:700;text-decoration:none;border:1.5px solid var(--ink);transition:background .2s,color .2s}
+.btn.solid{background:var(--ink);color:#fff}.btn.solid:hover{background:#fff;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:#fff}
+.btn svg{width:18px;height:18px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+.name{font-size:clamp(44px,min(7vw,9vh),104px);letter-spacing:-.055em;line-height:.92}
+.lead{font-size:clamp(16px,min(1.5vw,2.2vh),20px);max-width:40ch;margin-bottom:22px}
+.hint{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500;margin-top:18px}
+.hint svg{width:18px;height:18px}
+
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:start}
+.two p.big{font-size:clamp(16px,min(1.5vw,2.2vh),19px);max-width:52ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(18px,4vh,40px);border-top:1px solid var(--ink)}
+.fact{padding:16px 16px 0 0}
+.fact b{display:block;font-size:clamp(24px,min(3vw,4.4vh),40px);font-weight:800;letter-spacing:-.04em;line-height:1.05}
+
+/* work */
+.headrow{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:clamp(14px,3vh,28px)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.case{display:block;text-decoration:none;border:1px solid var(--ink);border-radius:16px;overflow:hidden;background:#fff;transition:background .25s,color .25s}
+.case .th{height:clamp(70px,15vh,170px);background:#e8e8e8;border-bottom:1px solid var(--ink)}
+.case .th svg{width:100%;height:100%;display:block}
+.case .meta{padding:14px 16px 16px;display:grid;gap:4px}
+.case h3{font-size:22px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tag{font-size:12px;font-weight:700;border:1px solid currentColor;border-radius:99px;padding:2px 9px;letter-spacing:0;justify-self:start}
+.case:hover,.case:focus-visible{background:var(--ink);color:#fff}
+.case:hover .mute{color:#bdbdbd}
+
+/* prices */
+.rows{border-top:1px solid var(--ink)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:20px;align-items:center;padding:clamp(8px,1.4vh,16px) 0;border-bottom:1px solid var(--line)}
+.row h3{font-size:clamp(19px,min(1.8vw,2.8vh),26px)}
+.price{font-size:clamp(20px,min(2.2vw,3.2vh),30px);font-weight:800;letter-spacing:-.03em;white-space:nowrap;text-align:right}
+.price small{font-size:.55em;font-weight:500}
+.inc{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:clamp(10px,2vh,20px);padding:14px 18px;background:var(--soft);border-radius:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1px solid var(--ink);border-radius:99px;padding:4px 12px;font-size:14px;font-weight:500;background:#fff}
+.host{font-size:14px;max-width:28ch}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:3px solid var(--ink)}
+.step{padding:18px 20px 0 0;margin-right:20px;border-right:1px solid var(--line)}
+.step:last-child{border-right:0;margin-right:0}
+.step b{display:block;font-size:13px;margin-bottom:6px}
+.step h3{font-size:clamp(20px,min(2vw,3vh),26px);margin-bottom:8px}
+
+/* contact */
+.slide.dark{background:var(--ink);color:#fff;border-right:0}
+.dark .mute{color:#a8a8a8}
+.dark .kick::before{background:#fff}
+.dark h2{font-size:clamp(32px,min(4.6vw,6vh),72px);letter-spacing:-.05em;max-width:18ch}
+.dark .btn.solid{background:#fff;color:var(--ink);border-color:#fff}.dark .btn.solid:hover{background:transparent;color:#fff}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(16px,3.4vh,36px);border-top:1px solid #444}
+.cl{display:block;text-decoration:none;padding:16px 16px 6px 0}
+.cl span{display:block;font-size:13px;color:#a8a8a8;margin-bottom:2px}
+.cl b{font-size:clamp(18px,1.8vw,24px);font-weight:700;letter-spacing:-.02em;white-space:nowrap}
+.cl b.mail{font-size:clamp(15px,1.25vw,19px);white-space:normal;overflow-wrap:anywhere}
+.cl:hover b{text-decoration:underline;text-underline-offset:5px}
+.copy{background:none;border:1px solid #666;color:#fff;border-radius:99px;padding:6px 14px;min-height:40px;font-size:14px}
+.copy:hover{border-color:#fff}
+.foot{margin-top:clamp(14px,3vh,28px);font-size:13px;color:#8a8a8a}
+
+/* vertical fallback: phones and short screens */
+body.vert #story{height:auto!important}
+body.vert .stage{position:relative;height:auto;overflow:visible}
+body.vert .scene{position:sticky;top:var(--nav);height:34vh;flex:none;z-index:5}
+body.vert .view{overflow:visible}
+body.vert .track{flex-direction:column;transform:none!important}
+body.vert .slide{width:auto;flex:none;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:48px 16px}
+body.vert .prog,body.vert .count,body.vert .keys{display:none}
+body.vert .hero,body.vert .two{grid-template-columns:minmax(0,1fr)}
+body.vert .cases{grid-template-columns:minmax(0,1fr)}
+body.vert .case .th{height:150px}
+body.vert .steps{grid-template-columns:minmax(0,1fr)}
+body.vert .step{border-right:0;margin-right:0;padding-bottom:12px;border-bottom:1px solid var(--line)}
+body.vert .row{grid-template-columns:minmax(0,1fr) auto}
+body.vert .row .desc{grid-column:1/-1;order:3}
+body.vert .inc{grid-template-columns:minmax(0,1fr)}
+@media(max-width:1100px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ .facts,.cgrid{grid-template-columns:minmax(0,1fr)}
+ .links{display:none}
+}
+@media(max-width:900px){.links{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+ <div class="in">
+  <a class="logo" href="#s0" data-go="0">Богун.</a>
+  <div class="links" id="links"></div>
+  <div class="lang" role="group" aria-label="Language">
+   <button type="button" data-lang="uk" aria-pressed="true">UA</button>
+   <button type="button" data-lang="en" aria-pressed="false">EN</button>
+  </div>
+ </div>
+</nav>
+
+<main id="story">
+ <div class="stage">
+  <div class="scene" aria-hidden="true"><canvas id="cv"></canvas></div>
+  <div class="view">
+   <div class="track" id="track">
+
+    <section class="slide" id="s0">
+     <div class="sin hero">
+      <div>
+       <p class="kick" data-i="role">Веб-розробник · відкритий до нових проєктів</p>
+       <h1 class="name" data-i="name">Арсеній Богун</h1>
+      </div>
+      <div>
+       <p class="lead" data-i="lead"></p>
+       <div class="ctas">
+        <a class="btn solid" href="#s5" data-go="5"><span data-i="cta1"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#s3" data-go="3" data-i="cta2"></a>
+       </div>
+       <p class="hint mute"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 4v16M6 14l6 6 6-6"/></svg><span data-i="hint"></span></p>
+      </div>
+     </div>
+    </section>
+
+    <section class="slide" id="s1">
+     <div class="sin">
+      <div class="two">
+       <div><p class="kick" data-i="n1"></p><h2 data-i="aboutT"></h2></div>
+       <p class="big" data-i="aboutP"></p>
+      </div>
+      <div class="facts">
+       <div class="fact"><b data-i="f1"></b><span class="mute" data-i="f1s"></span></div>
+       <div class="fact"><b data-i="f2"></b><span class="mute" data-i="f2s"></span></div>
+       <div class="fact"><b data-i="f3"></b><span class="mute" data-i="f3s"></span></div>
+      </div>
+     </div>
+    </section>
+
+    <section class="slide" id="s2">
+     <div class="sin">
+      <div class="headrow"><div><p class="kick" data-i="n2"></p><h2 data-i="workT"></h2></div><p class="mute" data-i="workN"></p></div>
+      <div class="cases" id="cases"></div>
+     </div>
+    </section>
+
+    <section class="slide" id="s3">
+     <div class="sin">
+      <div class="headrow"><div><p class="kick" data-i="n3"></p><h2 data-i="priceT"></h2></div><p class="mute" data-i="priceN"></p></div>
+      <div class="rows" id="rows"></div>
+      <div class="inc">
+       <div><b data-i="incT"></b><div class="chips" id="chips"></div></div>
+       <p class="host mute" data-i="host"></p>
+      </div>
+     </div>
+    </section>
+
+    <section class="slide" id="s4">
+     <div class="sin">
+      <div class="headrow"><div><p class="kick" data-i="n4"></p><h2 data-i="procT"></h2></div></div>
+      <div class="steps" id="steps"></div>
+     </div>
+    </section>
+
+    <section class="slide dark" id="s5">
+     <div class="sin">
+      <p class="kick" data-i="cK"></p>
+      <h2 data-i="cT"></h2>
+      <div class="ctas" style="margin-top:clamp(14px,3vh,28px)">
+       <a class="btn solid" href="https://t.me/AWDBerd"><span data-i="cBtn"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+      </div>
+      <div class="cgrid">
+       <div><a class="cl" href="tel:+380960898636"><span data-i="cPh"></span><b>+380 96 089 86 36</b></a><button class="copy" type="button" id="copy" data-i="copy"></button></div>
+       <a class="cl" href="https://t.me/AWDBerd"><span>Telegram</span><b>@AWDBerd</b></a>
+       <a class="cl" href="https://instagram.com/bohun5215"><span>Instagram</span><b>@bohun5215</b></a>
+       <a class="cl" href="mailto:arsenbogun9835@gmail.com"><span>Email</span><b class="mail">arsenbogun9835@gmail.com</b></a>
+      </div>
+      <p class="foot" data-i="foot"></p>
+     </div>
+    </section>
+
+   </div>
+   <div class="prog" id="prog"></div>
+   <div class="keys">
+    <button type="button" id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+    <button type="button" id="next" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+   </div>
+   <div class="count" id="count">1 / 6</div>
+  </div>
+ </div>
+</main>
+
+<script>
+{
+const T={
+uk:{nav:["Старт","Про мене","Роботи","Ціни","Процес","Контакт"],n1:"Про мене",n2:"Роботи",n3:"Ціни",n4:"Процес",name:"Арсеній Богун",
+role:"Веб-розробник · відкритий до нових проєктів",
+lead:"Молодий, амбіційний і голодний до сильних проєктів. Створюю швидкі, чисті сайти, які працюють на ваш бізнес — від лендінгу до корпоративного сайту. По всій Україні.",
+cta1:"Обговорити проєкт",cta2:"Дивитись ціни",hint:"Гортай — і побачиш, як будується сайт",
+aboutT:"Я не чекаю досвіду. Я його будую.",
+aboutP:"Два роки я роблю сайти — від ідеї та дизайну до запуску. Весь код пишу сам, тому контролюю кожну деталь: швидкість, адаптивність, анімації. Для мене кожен сайт — це шанс зробити краще, ніж учора. Працюю онлайн із клієнтами з будь-якого міста України.",
+f1:"2 роки",f1s:"у веб-розробці",f2:"Вся Україна",f2s:"працюю віддалено",f3:"3 формати",f3s:"лендінг, портфоліо, корпоративний сайт",
+workT:"Вибрані роботи",workN:"Концепт-проєкти, що показують мій підхід і стиль.",concept:"Концепт",
+cases:[["Зерно","Лендінг для кав'ярні"],["Форма","Портфоліо архітектора"],["Каркас","Сайт будівельної компанії"]],
+priceT:"Ціни",priceN:"Точна сума — після короткого брифу.",cur:"грн",
+rows:[["Лендінг","Одна сторінка, що продає: послуга, переваги, заявка.","5 000 – 15 000"],["Портфоліо / візитка","Сайт про вас або вашу справу, який запам'ятовують.","10 000 – 25 000"],["Корпоративний сайт","Кілька сторінок, структура, каталог послуг, форми.","20 000 – 60 000"]],
+incT:"У кожен пакет входить",chips:["Унікальний дизайн","Адаптив під телефони","Базове SEO","Анімації","Запуск сайту","Підтримка після здачі"],
+host:"Хостинг оплачується окремо — допоможу обрати та налаштувати.",
+procT:"Як я працюю",step:"Етап",
+steps:[["Бриф","Обговорюємо задачу, аудиторію й бюджет. Фіксуємо ціну та строки."],["Дизайн","Показую макет і правлю, доки не буде саме так, як треба."],["Розробка","Верстаю, додаю анімації, перевіряю на всіх екранах."],["Запуск","Публікую сайт і залишаюся на зв'язку."]],
+cK:"Готовий розробити сайт для вас",cT:"Маєте ідею? Зробимо з неї сайт.",cBtn:"Написати в Telegram",cPh:"Телефон",copy:"Скопіювати номер",copied:"Скопійовано ✓",
+foot:"© 2026 Арсеній Богун. Веб-розробка по всій Україні.",title:"Арсеній Богун — веб-розробник",ready:"ГОТОВО"},
+en:{nav:["Start","About","Work","Pricing","Process","Contact"],n1:"About",n2:"Work",n3:"Pricing",n4:"Process",name:"Arsenii Bohun",
+role:"Web developer · open to new projects",
+lead:"Young, ambitious and hungry for strong projects. I build fast, clean websites that work for your business — from a landing page to a full corporate site. Anywhere in Ukraine.",
+cta1:"Start a project",cta2:"See pricing",hint:"Scroll — and watch the site get built",
+aboutT:"I don't wait for experience. I build it.",
+aboutP:"For two years I've been making websites — from idea and design to launch. I write all the code myself, so I control every detail: speed, responsiveness, motion. Every site is a chance to do better than yesterday. I work online with clients from any city in Ukraine.",
+f1:"2 years",f1s:"in web development",f2:"All Ukraine",f2s:"working remotely",f3:"3 formats",f3s:"landing, portfolio, corporate site",
+workT:"Selected work",workN:"Concept projects that show my approach and style.",concept:"Concept",
+cases:[["Zerno","Coffee shop landing page"],["Forma","Architect portfolio"],["Karkas","Construction company website"]],
+priceT:"Pricing",priceN:"Exact price after a short brief.",cur:"UAH",
+rows:[["Landing page","One page that sells: offer, benefits, lead form.","5 000 – 15 000"],["Portfolio / business card","A site about you or your work that people remember.","10 000 – 25 000"],["Corporate website","Several pages, structure, service catalogue, forms.","20 000 – 60 000"]],
+incT:"Every package includes",chips:["Unique design","Mobile-ready layout","Basic SEO","Animation","Launch","Support after delivery"],
+host:"Hosting is paid separately — I'll help you choose and set it up.",
+procT:"How I work",step:"Step",
+steps:[["Brief","We discuss the task, audience and budget, then fix price and deadline."],["Design","I show a mock-up and refine it until it's exactly right."],["Build","I code it, add motion and test it on every screen."],["Launch","I publish the site and stay in touch."]],
+cK:"Ready to build a website for you",cT:"Got an idea? Let's make it a website.",cBtn:"Message on Telegram",cPh:"Phone",copy:"Copy number",copied:"Copied ✓",
+foot:"© 2026 Arsenii Bohun. Web development across Ukraine.",title:"Arsenii Bohun — web developer",ready:"DONE"}
+};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const arrow='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const thumbs=[
+'<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice"><circle cx="290" cy="85" r="62" fill="#0a0a0a"/><circle cx="290" cy="85" r="36" fill="#e8e8e8"/><path d="M290 52c-13 16-13 50 0 66" stroke="#0a0a0a" stroke-width="5" fill="none"/><rect x="40" y="50" width="130" height="18" fill="#0a0a0a"/><rect x="40" y="76" width="96" height="18" fill="#0a0a0a"/><rect x="40" y="110" width="80" height="24" rx="12" fill="#0a0a0a"/></svg>',
+'<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice"><rect x="60" y="25" width="120" height="120" fill="#0a0a0a"/><rect x="200" y="25" width="140" height="55" fill="none" stroke="#0a0a0a" stroke-width="3"/><path d="M200 80L340 25" stroke="#0a0a0a" stroke-width="3"/><rect x="200" y="92" width="64" height="53" fill="none" stroke="#0a0a0a" stroke-width="3"/><rect x="276" y="92" width="64" height="53" fill="#0a0a0a"/></svg>',
+'<svg viewBox="0 0 400 170" preserveAspectRatio="xMidYMid slice"><path d="M90 150V80h60v70M150 150V50h70v100M220 150V95h90v55" fill="none" stroke="#0a0a0a" stroke-width="3"/><path d="M90 105h60M150 80h70M150 110h70M220 120h90" stroke="#0a0a0a" stroke-width="2"/><rect x="60" y="150" width="280" height="8" fill="#0a0a0a"/><path d="M270 95V20h-80" fill="none" stroke="#0a0a0a" stroke-width="4"/><rect x="186" y="20" width="7" height="30" fill="#0a0a0a"/></svg>'
+];
+let lang="uk";
+try{const s=localStorage.getItem("bohun-lang");if(s==="en"||s==="uk")lang=s}catch(e){}
+
+function render(){
+  const t=T[lang];
+  document.documentElement.lang=lang==="uk"?"uk":"en";
+  document.title=t.title;
+  $$("[data-i]").forEach(el=>{const v=t[el.dataset.i];if(typeof v==="string")el.textContent=v});
+  $("#links").innerHTML=t.nav.map((n,i)=>'<a href="#s'+i+'" data-go="'+i+'">'+esc(n)+'</a>').join("");
+  $("#cases").innerHTML=t.cases.map((c,k)=>'<a class="case" href="#s5" data-go="5"><div class="th">'+thumbs[k]+'</div><div class="meta"><h3>'+esc(c[0])+arrow+'</h3><span class="mute">'+esc(c[1])+'</span><span class="tag">'+esc(t.concept)+'</span></div></a>').join("");
+  $("#rows").innerHTML=t.rows.map(r=>'<div class="row"><h3>'+esc(r[0])+'</h3><p class="desc mute">'+esc(r[1])+'</p><div class="price">'+esc(r[2])+' <small>'+esc(t.cur)+'</small></div></div>').join("");
+  $("#chips").innerHTML=t.chips.map(c=>'<span class="chip">'+esc(c)+'</span>').join("");
+  $("#steps").innerHTML=t.steps.map((s,k)=>'<div class="step"><b>'+esc(t.step)+' '+(k+1)+'</b><h3>'+esc(s[0])+'</h3><p class="mute">'+esc(s[1])+'</p></div>').join("");
+  $$("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.lang===lang)));
+  layout();
+}
+
+/* ---------- scroll → presentation ---------- */
+const story=$("#story"),track=$("#track"),slides=$$(".slide"),N=slides.length;
+let vert=false,range=1,p=0,cur=0;
+function layout(){
+  vert=innerWidth<760||innerHeight<640;
+  document.body.classList.toggle("vert",vert);
+  if(!vert){range=Math.max(1,track.scrollWidth-innerWidth);story.style.height=(innerHeight+range)+"px"}
+  else story.style.height="";
+  onScroll();
+}
+function onScroll(){
+  if(!vert){
+    const y=scrollY-story.offsetTop;
+    p=Math.min(1,Math.max(0,y/range));
+    track.style.transform="translate3d("+(-p*range)+"px,0,0)";
+    cur=Math.round(p*range/innerWidth);
+  }else{
+    const max=document.documentElement.scrollHeight-innerHeight;
+    p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
+    cur=0;slides.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)cur=i});
+  }
+  $("#prog").style.width=(p*100)+"%";
+  $("#count").textContent=(cur+1)+" / "+N;
+  $$("#links a").forEach((a,i)=>a.setAttribute("aria-current",String(i===cur)));
+}
+function go(i){
+  i=Math.max(0,Math.min(N-1,i));
+  if(!vert)scrollTo({top:story.offsetTop+i*innerWidth,behavior:"smooth"});
+  else scrollTo({top:slides[i].getBoundingClientRect().top+scrollY-(innerHeight*.34+60),behavior:"smooth"});
+}
+let snapT;
+addEventListener("scroll",()=>{onScroll();clearTimeout(snapT);if(!vert)snapT=setTimeout(()=>{const pos=scrollY-story.offsetTop;if(pos<0||pos>range)return;const tgt=Math.round(pos/innerWidth)*innerWidth;if(Math.abs(tgt-pos)>2)scrollTo({top:story.offsetTop+tgt,behavior:"smooth"})},220)},{passive:true});
+addEventListener("resize",layout);
+document.addEventListener("click",e=>{const a=e.target.closest("[data-go]");if(!a)return;e.preventDefault();go(+a.dataset.go)});
+$("#prev").addEventListener("click",()=>go(cur-1));
+$("#next").addEventListener("click",()=>go(cur+1));
+addEventListener("keydown",e=>{
+  if(vert||e.target.closest("input,textarea,select"))return;
+  if(e.key==="ArrowRight"||e.key==="PageDown"){e.preventDefault();go(cur+1)}
+  if(e.key==="ArrowLeft"||e.key==="PageUp"){e.preventDefault();go(cur-1)}
+});
+
+/* ---------- background scene (canvas) ---------- */
+const cv=$("#cv"),ctx=cv.getContext("2d");
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const INK="#0a0a0a",G1="#ececec",G2="#d4d4d4",G3="#9a9a9a";
+const towers=[];{let x=0,s=7;const r=()=>(s=(s*9301+49297)%233280)/233280;for(let i=0;i<40;i++){towers.push({x,w:14+r()*16,h:22+r()*40});x+=18+r()*22}}
+let lastP=0,swing=0,W=0,H=0,dpr=1;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),lerp=(a,b,t)=>a+(b-a)*t,ease=t=>1-Math.pow(1-t,3);
+function size(){dpr=Math.min(2,devicePixelRatio||1);const w=cv.clientWidth,h=cv.clientHeight;if(w!==W||h!==H){W=w;H=h;cv.width=w*dpr;cv.height=h*dpr}}
+function lattice(x,y,w,h,vertical){
+  ctx.strokeRect(x,y,w,h);ctx.beginPath();
+  if(vertical){const n=Math.max(2,Math.round(h/w));for(let i=0;i<n;i++){const y0=y+h*i/n,y1=y+h*(i+1)/n;ctx.moveTo(x,y0);ctx.lineTo(x+w,y1);ctx.moveTo(x,y1);ctx.lineTo(x+w,y1)}}
+  else{const n=Math.max(2,Math.round(w/h));for(let i=0;i<n;i++){const x0=x+w*i/n,x1=x+w*(i+1)/n;ctx.moveTo(x0,y+h);ctx.lineTo(x1,y);ctx.moveTo(x1,y);ctx.lineTo(x1,y+h)}}
+  ctx.stroke();
+}
+function hook(px,py,len,ang,u,label){
+  ctx.save();ctx.translate(px,py);ctx.rotate(ang);
+  ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-u*.6,0);ctx.lineTo(-u*.6,len);ctx.moveTo(u*.6,0);ctx.lineTo(u*.6,len);ctx.stroke();
+  ctx.fillStyle=INK;ctx.fillRect(-u*1.6,len,u*3.2,u*1.4);
+  if(label){const b=u*9;ctx.beginPath();ctx.moveTo(0,len+u*1.4);ctx.lineTo(-b/2,len+u*3.4);ctx.moveTo(0,len+u*1.4);ctx.lineTo(b/2,len+u*3.4);ctx.lineWidth=1;ctx.stroke();
+    ctx.fillRect(-b/2,len+u*3.4,b,b*.62);ctx.fillStyle="#fff";ctx.font="700 "+(u*3)+"px 'Inter Tight',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(label,0,len+u*3.4+b*.31);ctx.textAlign="left";ctx.textBaseline="alphabetic"}
+  ctx.restore();
+}
+function draw(now){
+  size();
+  const t=still?0:now/1000;
+  const vel=(p-lastP)*60;lastP=p;
+  swing=lerp(swing,clamp(vel*1.5,-.35,.35),.08);
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const u=Math.min(H/100,W/150),gy=H*.74,worldLen=W*1.3+120*u,camX=p*worldLen;
+  /* grid */
+  ctx.strokeStyle=G1;ctx.lineWidth=1;const st=12*u;ctx.beginPath();
+  for(let x=-((camX*.4)%st);x<W;x+=st){ctx.moveTo(x,0);ctx.lineTo(x,gy)}
+  for(let y=gy;y>0;y-=st){ctx.moveTo(0,y);ctx.lineTo(W,y)}ctx.stroke();
+  /* far skyline */
+  ctx.strokeStyle=G2;ctx.fillStyle="#fff";
+  for(const tw of towers){const x=tw.x*u-camX*.45;if(x>W||x+tw.w*u<0)continue;const h=tw.h*u*.9,w=tw.w*u;ctx.fillRect(x,gy-h,w,h);ctx.strokeRect(x,gy-h,w,h);ctx.beginPath();for(let y=gy-h+4*u;y<gy-2*u;y+=5*u){ctx.moveTo(x+2*u,y);ctx.lineTo(x+w-2*u,y)}ctx.stroke()}
+  /* ground + road */
+  ctx.fillStyle="#fff";ctx.fillRect(0,gy,W,H-gy);
+  ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,gy);ctx.lineTo(W,gy);ctx.stroke();
+  ctx.lineWidth=2;ctx.beginPath();const dl=8*u;for(let x=-(camX%dl);x<W;x+=dl){ctx.moveTo(x,(gy+H)/2);ctx.lineTo(x+dl*.45,(gy+H)/2)}ctx.stroke();
+
+  /* wordmark: БО[Г=crane]УН */
+  const fs=44*u,cap=fs*.72;let x=6*u-camX;
+  ctx.font="800 "+fs+"px 'Inter Tight',sans-serif";ctx.fillStyle=INK;ctx.textBaseline="alphabetic";
+  if(x<W+400*u){
+    ctx.fillText("БО",x,gy);x+=ctx.measureText("БО").width+2*u;
+    const mw=cap*.2,mh=cap*1.45,jl=cap*1.75,jh=mw*.9;
+    ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.fillStyle="#fff";
+    ctx.fillRect(x,gy-mh,mw,mh);lattice(x,gy-mh,mw,mh,true);
+    ctx.fillRect(x-mw*1.6,gy-mh,jl+mw*1.6,jh);lattice(x,gy-mh,jl,jh,false);
+    ctx.fillStyle=INK;ctx.fillRect(x-mw*1.6,gy-mh,mw*1.6,jh*1.5);
+    ctx.beginPath();ctx.moveTo(x+mw/2,gy-mh-cap*.3);ctx.lineTo(x+jl*.9,gy-mh);ctx.moveTo(x+mw/2,gy-mh-cap*.3);ctx.lineTo(x-mw*1.5,gy-mh);ctx.moveTo(x,gy-mh);ctx.lineTo(x+mw/2,gy-mh-cap*.3);ctx.lineTo(x+mw,gy-mh);ctx.stroke();
+    const len=lerp(cap*.15,cap*.55,ease(clamp(p*3.2)));
+    hook(x+jl-mw*1.2,gy-mh+jh,len,Math.sin(t*2)*.03+swing,u,"</>");
+    ctx.fillStyle=INK;ctx.font="800 "+fs+"px 'Inter Tight',sans-serif";
+    ctx.fillText("УН",x+mw+3*u,gy);
+  }
+
+  /* site under construction */
+  const sw=Math.min(118*u,W*.62),sh=52*u,sx=worldLen*.86+W*.5-sw/2-camX,sy=gy-sh;
+  const q=clamp((p-.22)/.62);
+  const parts=[
+    {th:.1,x:0,y:0,w:sw,h:8*u,type:"bar"},
+    {th:.22,x:8*u,y:15*u,w:sw*.42,h:7*u,type:"fill"},
+    {th:.32,x:8*u,y:24*u,w:sw*.3,h:7*u,type:"fill"},
+    {th:.42,x:8*u,y:35*u,w:sw*.36,h:2.4*u,type:"line"},
+    {th:.48,x:8*u,y:40*u,w:sw*.28,h:2.4*u,type:"line"},
+    {th:.56,x:sw*.6,y:15*u,w:sw*.33,h:30*u,type:"img"},
+    {th:.66,x:8*u,y:47*u,w:sw*.18,h:6*u,type:"btn"},
+    {th:.74,x:sw*.6,y:48*u,w:sw*.1,h:8*u,type:"box"},
+    {th:.8,x:sw*.715,y:48*u,w:sw*.1,h:8*u,type:"box"},
+    {th:.86,x:sw*.83,y:48*u,w:sw*.1,h:8*u,type:"box"}
+  ];
+  for(const pt of parts){pt.y*=52/60;if(pt.type!=="bar")pt.h*=52/60}
+  if(sx<W+200*u&&sx+sw>-200*u){
+    /* frame drawn progressively */
+    const per=2*(sw+sh),k=clamp(q/.12);
+    ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.setLineDash([per*k,per]);ctx.strokeRect(sx,sy,sw,sh);ctx.setLineDash([]);
+    let active=null;
+    for(const pt of parts){
+      const e=clamp((q-pt.th)/.07);if(e<=0){if(!active)active={pt,e:0};continue}
+      if(e<1&&!active)active={pt,e};
+      const yo=(1-ease(e))*-30*u,X=sx+pt.x,Y=sy+pt.y+yo;ctx.globalAlpha=e;
+      ctx.fillStyle=INK;ctx.strokeStyle=INK;ctx.lineWidth=1.5;
+      if(pt.type==="bar"){ctx.beginPath();ctx.moveTo(sx,sy+pt.h+yo);ctx.lineTo(sx+sw,sy+pt.h+yo);ctx.stroke();for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(sx+4*u+i*3.4*u,sy+4*u+yo,1.1*u,0,7);ctx.fill()}ctx.strokeRect(sx+16*u,sy+2.4*u+yo,sw*.35,3.2*u)}
+      else if(pt.type==="fill")ctx.fillRect(X,Y,pt.w,pt.h);
+      else if(pt.type==="line")ctx.strokeRect(X,Y,pt.w,pt.h);
+      else if(pt.type==="btn"){ctx.beginPath();ctx.roundRect?ctx.roundRect(X,Y,pt.w,pt.h,pt.h/2):ctx.rect(X,Y,pt.w,pt.h);ctx.fill()}
+      else if(pt.type==="img"){ctx.strokeRect(X,Y,pt.w,pt.h);ctx.beginPath();ctx.moveTo(X,Y+pt.h*.8);ctx.lineTo(X+pt.w*.35,Y+pt.h*.45);ctx.lineTo(X+pt.w*.55,Y+pt.h*.65);ctx.lineTo(X+pt.w*.75,Y+pt.h*.5);ctx.lineTo(X+pt.w,Y+pt.h*.8);ctx.stroke();ctx.beginPath();ctx.arc(X+pt.w*.75,Y+pt.h*.25,pt.w*.08,0,7);ctx.stroke()}
+      else ctx.strokeRect(X,Y,pt.w,pt.h);
+      ctx.globalAlpha=1;
+    }
+    /* tower crane next to the site */
+    const cx=sx+sw+10*u,mw=3.4*u,top=Math.max(4*u,gy-sh-26*u);
+    ctx.fillStyle="#fff";ctx.strokeStyle=INK;ctx.lineWidth=1.2;
+    ctx.fillRect(cx,top,mw,gy-top);lattice(cx,top,mw,gy-top,true);
+    const jl=sw+18*u;ctx.fillRect(cx-jl,top,jl+12*u,3*u);lattice(cx-jl,top,jl,3*u,false);
+    ctx.fillStyle=INK;ctx.fillRect(cx+mw,top,9*u,5*u);
+    const tgt=active?active.pt:parts[parts.length-1];
+    const tx=sx+tgt.x+tgt.w/2,ty=active&&active.e<1?sy+tgt.y+(1-ease(active.e))*-30*u:top+10*u;
+    const hx=Math.max(cx-jl+2*u,Math.min(cx-2*u,tx));
+    ctx.fillRect(hx-2*u,top+3*u,4*u,1.6*u);
+    hook(hx,top+4.6*u,Math.max(2*u,ty-top-6.4*u),Math.sin(t*2+1)*.03+swing*.6,u*.8,"");
+    /* done flag */
+    if(q>=.97){ctx.strokeStyle=INK;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(sx+sw-6*u,sy);ctx.lineTo(sx+sw-6*u,sy-12*u);ctx.stroke();ctx.fillStyle=INK;ctx.beginPath();ctx.moveTo(sx+sw-6*u,sy-12*u);ctx.lineTo(sx+sw+4*u,sy-9*u);ctx.lineTo(sx+sw-6*u,sy-6*u);ctx.fill();
+      ctx.font="700 "+(3*u)+"px 'Inter Tight',sans-serif";ctx.textAlign="right";ctx.fillText(T[lang].ready,sx+sw-8*u,sy-2.4*u);ctx.textAlign="left"}
+  }
+
+  /* cart that drives the road */
+  const r=2.6*u,cw=26*u,cxp=Math.min(W-cw-14*u,W*.72),road=H-2*u,cyp=road-r*2-9*u;
+  ctx.fillStyle=INK;ctx.fillRect(cxp,cyp,cw*.72,9.6*u);
+  ctx.fillRect(cxp+cw*.74,cyp+2.6*u,cw*.26,7*u);ctx.fillStyle="#fff";ctx.fillRect(cxp+cw*.8,cyp+3.8*u,cw*.14,2.6*u);
+  ctx.fillStyle="#fff";ctx.font="800 "+(4*u)+"px 'Inter Tight',sans-serif";ctx.textBaseline="middle";ctx.fillText("Б.",cxp+3*u,cyp+5*u);ctx.textBaseline="alphabetic";
+  ctx.strokeStyle=INK;ctx.lineWidth=1.5;ctx.fillStyle="#fff";
+  const ang=camX/r;
+  for(const wx of[cxp+6*u,cxp+cw-7*u]){ctx.beginPath();ctx.arc(wx,road-r,r,0,7);ctx.fill();ctx.stroke();ctx.beginPath();for(let i=0;i<3;i++){const a=ang+i*Math.PI/3;ctx.moveTo(wx-Math.cos(a)*r,road-r-Math.sin(a)*r);ctx.lineTo(wx+Math.cos(a)*r,road-r+Math.sin(a)*r)}ctx.stroke()}
+  /* cargo */
+  ctx.fillStyle="#fff";ctx.fillRect(cxp+2*u,cyp-6*u,10*u,6*u);ctx.strokeRect(cxp+2*u,cyp-6*u,10*u,6*u);ctx.fillRect(cxp+13*u,cyp-4.5*u,4.5*u,4.5*u);ctx.strokeRect(cxp+13*u,cyp-4.5*u,4.5*u,4.5*u);
+  requestAnimationFrame(draw);
+}
+
+/* language + copy */
+$$("[data-lang]").forEach(b=>b.addEventListener("click",()=>{lang=b.dataset.lang;try{localStorage.setItem("bohun-lang",lang)}catch(e){}render()}));
+$("#copy").addEventListener("click",async()=>{const b=$("#copy");try{await navigator.clipboard.writeText("+380960898636");b.textContent=T[lang].copied}catch(e){b.textContent="+380960898636"}setTimeout(()=>b.textContent=T[lang].copy,2200)});
+
+render();
+if(document.fonts)document.fonts.ready.then(layout);
+requestAnimationFrame(draw);
+}
+</script>
+</body>
+</html>
