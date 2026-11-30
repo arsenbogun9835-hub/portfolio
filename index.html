@@ -130,7 +130,7 @@ h2{font-size:clamp(28px,min(4vw,5.4vh),52px)}
 /* vertical fallback: phones and short screens */
 body.vert #story{height:auto!important}
 body.vert .stage{position:relative;height:auto;overflow:visible}
-body.vert .scene{position:sticky;top:var(--nav);height:34vh;flex:none;z-index:5}
+body.vert .scene{position:sticky;top:var(--nav);flex:none;z-index:5}
 body.vert .view{overflow:visible}
 body.vert .track{flex-direction:column;transform:none!important}
 body.vert .slide{width:auto;flex:none;height:auto;border-right:0;border-bottom:1px solid var(--line);padding:48px 16px}
@@ -146,9 +146,34 @@ body.vert .inc{grid-template-columns:minmax(0,1fr)}
 @media(max-width:1100px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
  .facts,.cgrid{grid-template-columns:minmax(0,1fr)}
- .links{display:none}
 }
-@media(max-width:900px){.links{display:none}}
+@media(max-width:900px){body:not(.vert) .links{display:none}}
+/* phone: second nav row with scrollable sections */
+body.vert{--nav:108px}
+body.vert nav .in{flex-wrap:wrap;gap:0 12px;align-content:center;padding-top:4px}
+body.vert .logo{min-height:52px;display:flex;align-items:center}
+body.vert .links{display:flex;order:3;flex:0 0 calc(100% + 2*max(3vw,16px));margin:0 calc(-1*max(3vw,16px));padding:0 max(3vw,16px) 6px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth;border-top:1px solid var(--line);padding-top:6px}
+body.vert .links::-webkit-scrollbar{display:none}
+body.vert .links a{flex:none;min-height:40px;display:flex;align-items:center;padding:0 14px;border:1px solid var(--line)}
+body.vert .links a[aria-current=true]{border-color:var(--ink)}
+body.vert .scene{height:26vh;height:clamp(150px,26svh,230px)}
+body.vert .slide{padding:40px 16px 48px}
+body.vert .lang button,body.vert .copy{min-height:44px}
+@media(max-height:500px) and (orientation:landscape){
+ body.vert{--nav:60px}
+ body.vert nav .in{flex-wrap:nowrap;padding-top:0}
+ body.vert .logo{margin-right:0}
+ body.vert .links{order:0;flex:1 1 auto;margin:0;padding:0;border:0}
+ body.vert .scene{position:relative;top:0;height:150px}
+}
+@media(max-width:480px){.ctas .btn{width:100%;justify-content:center}.name{font-size:clamp(40px,12vw,56px)}.lead{font-size:17px}}
+@media(hover:none){
+ .case:hover{background:#fff;color:var(--ink)}.case:hover .mute{color:var(--mute)}
+ .btn.solid:hover{background:var(--ink);color:#fff}.btn.ghost:hover{background:none;color:var(--ink)}
+ .dark .btn.solid:hover{background:#fff;color:var(--ink)}
+ .links a:hover{background:none}.links a[aria-current=true]:hover{background:var(--ink)}
+ .keys button:hover{background:#fff;color:var(--ink)}
+}
 </style>
 </head>
 <body>
@@ -318,7 +343,7 @@ function render(){
 
 /* ---------- scroll → presentation ---------- */
 const story=$("#story"),track=$("#track"),slides=$$(".slide"),N=slides.length;
-let vert=false,range=1,p=0,cur=0;
+let vert=false,range=1,p=0,cur=0,lastCur=-1;
 function layout(){
   vert=innerWidth<760||innerHeight<640;
   document.body.classList.toggle("vert",vert);
@@ -335,16 +360,19 @@ function onScroll(){
   }else{
     const max=document.documentElement.scrollHeight-innerHeight;
     p=max>0?Math.min(1,Math.max(0,scrollY/max)):0;
-    cur=0;slides.forEach((s,i)=>{if(s.getBoundingClientRect().top<innerHeight*.45)cur=i});
+    cur=0;const lim=topOff()+innerHeight*.2;slides.forEach((s,i)=>{if(s.getBoundingClientRect().top<lim)cur=i});
   }
   $("#prog").style.width=(p*100)+"%";
   $("#count").textContent=(cur+1)+" / "+N;
   $$("#links a").forEach((a,i)=>a.setAttribute("aria-current",String(i===cur)));
+  if(vert&&cur!==lastCur){const a=$$("#links a")[cur],L=$("#links");if(a&&L)L.scrollTo({left:a.offsetLeft-16})}
+  lastCur=cur;
 }
+function topOff(){const sc=$(".scene");return $("nav").offsetHeight+(getComputedStyle(sc).position==="sticky"?sc.offsetHeight:0)}
 function go(i){
   i=Math.max(0,Math.min(N-1,i));
   if(!vert)scrollTo({top:story.offsetTop+i*innerWidth,behavior:"smooth"});
-  else scrollTo({top:slides[i].getBoundingClientRect().top+scrollY-(innerHeight*.34+60),behavior:"smooth"});
+  else scrollTo({top:slides[i].getBoundingClientRect().top+scrollY-topOff()+1,behavior:"smooth"});
 }
 let snapT;
 addEventListener("scroll",()=>{onScroll();clearTimeout(snapT);if(!vert)snapT=setTimeout(()=>{const pos=scrollY-story.offsetTop;if(pos<0||pos>range)return;const tgt=Math.round(pos/innerWidth)*innerWidth;if(Math.abs(tgt-pos)>2)scrollTo({top:story.offsetTop+tgt,behavior:"smooth"})},220)},{passive:true});
@@ -380,7 +408,9 @@ function hook(px,py,len,ang,u,label){
     ctx.fillRect(-b/2,len+u*3.4,b,b*.62);ctx.fillStyle="#fff";ctx.font="700 "+(u*3)+"px 'Inter Tight',sans-serif";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(label,0,len+u*3.4+b*.31);ctx.textAlign="left";ctx.textBaseline="alphabetic"}
   ctx.restore();
 }
+let odd=false;
 function draw(now){
+  if(vert&&(odd=!odd)){requestAnimationFrame(draw);return}
   size();
   const t=still?0:now/1000;
   const vel=(p-lastP)*60;lastP=p;
@@ -417,8 +447,8 @@ function draw(now){
   }
 
   /* site under construction */
-  const sw=Math.min(118*u,W*.62),sh=52*u,sx=worldLen*.86+W*.5-sw/2-camX,sy=gy-sh;
-  const q=clamp((p-.22)/.62);
+  const sw=Math.min(118*u,W*.62),sh=52*u,sx=worldLen+W*.5-sw/2-7*u-camX,sy=gy-sh;
+  const q=clamp((p-.5)/.45);
   const parts=[
     {th:.1,x:0,y:0,w:sw,h:8*u,type:"bar"},
     {th:.22,x:8*u,y:15*u,w:sw*.42,h:7*u,type:"fill"},
